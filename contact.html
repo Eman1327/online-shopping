@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXE Fashion — Contact Us</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ════════ NAVBAR ════════ -->
+<nav id="mainNav">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a class="nav-brand" href="index.html">LUXE<span>.</span></a>
+    <ul class="nav-links ms-5 me-auto">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="all-products.html">All Products</a></li>
+      <li><a href="male.html">Men</a></li>
+      <li><a href="female.html">Women</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <div class="d-flex align-items-center gap-3">
+      <a class="cart-btn" href="cart.html">
+        <i class="fas fa-bag-shopping"></i> Cart
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <button class="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="all-products.html">All Products</a>
+  <a href="male.html">Men</a>
+  <a href="female.html">Women</a>
+  <a href="contact.html">Contact</a>
+  <a href="cart.html">Cart</a>
+</div>
+
+<!-- ════════ PAGE HERO ════════ -->
+<div class="page-hero">
+  <h1>Contact Us</h1>
+  <p>We'd love to hear from you — reach out anytime</p>
+</div>
+
+<!-- ════════ CONTACT SECTION ════════ -->
+<section class="contact-section">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Info Card -->
+      <div class="col-lg-4">
+        <div class="contact-card">
+          <div class="contact-info">
+            <h4>Get in Touch</h4>
+            <p>Have a question about sizing, shipping, or a custom order? Our style team is ready to assist you Monday through Saturday.</p>
+          </div>
+
+          <div class="info-item">
+            <i class="fas fa-location-dot"></i>
+            <span>14 Savile Row, Mayfair<br>London, W1S 3JN, UK</span>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-phone"></i>
+            <span>+44 20 7123 4567</span>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-envelope"></i>
+            <span>hello@luxefashion.com</span>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-clock"></i>
+            <span>Mon–Fri: 9am–6pm GMT<br>Sat: 10am–4pm GMT</span>
+          </div>
+
+          <hr style="border-color:var(--border);margin:1.5rem 0">
+
+          <div class="footer-heading" style="color:var(--deep-brown)">Follow Us</div>
+          <div class="social-links" style="margin-top:.6rem">
+            <a href="#" style="border-color:var(--gold);color:var(--gold)"><i class="fab fa-instagram"></i></a>
+            <a href="#" style="border-color:var(--border);color:var(--text-muted)"><i class="fab fa-pinterest"></i></a>
+            <a href="#" style="border-color:var(--border);color:var(--text-muted)"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" style="border-color:var(--border);color:var(--text-muted)"><i class="fab fa-tiktok"></i></a>
+          </div>
+
+          <!-- Map placeholder -->
+          <div style="margin-top:1.5rem;background:var(--cream);border:1px solid var(--border);
+                      height:160px;display:flex;align-items:center;justify-content:center;
+                      border-radius:2px;flex-direction:column;gap:.5rem">
+            <i class="fas fa-map-location-dot" style="font-size:2rem;color:var(--gold)"></i>
+            <span style="font-size:.78rem;color:var(--text-muted);letter-spacing:.06em;text-transform:uppercase">London, UK</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="col-lg-8">
+        <div class="contact-card">
+          <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--deep-brown);margin-bottom:1.8rem">
+            Send a Message
+          </h4>
+
+          <form id="contactForm" novalidate>
+            <div class="row g-3">
+
+              <!-- First Name -->
+              <div class="col-md-6">
+                <label class="form-label" for="firstName">First Name *</label>
+                <input type="text" class="form-control" id="firstName" placeholder="Jane" required>
+                <div class="invalid-feedback">Please enter your first name.</div>
+              </div>
+
+              <!-- Last Name -->
+              <div class="col-md-6">
+                <label class="form-label" for="lastName">Last Name *</label>
+                <input type="text" class="form-control" id="lastName" placeholder="Doe" required>
+                <div class="invalid-feedback">Please enter your last name.</div>
+              </div>
+
+              <!-- Email -->
+              <div class="col-md-6">
+                <label class="form-label" for="emailField">Email Address *</label>
+                <input type="email" class="form-control" id="emailField" placeholder="jane@example.com" required>
+                <div class="invalid-feedback">Please enter a valid email address.</div>
+              </div>
+
+              <!-- Phone -->
+              <div class="col-md-6">
+                <label class="form-label" for="phone">Phone Number</label>
+                <input type="tel" class="form-control" id="phone" placeholder="+1 555 000 0000">
+              </div>
+
+              <!-- Subject -->
+              <div class="col-12">
+                <label class="form-label" for="subject">Subject *</label>
+                <select class="form-select form-control" id="subject" required>
+                  <option value="">Select a topic…</option>
+                  <option>Order Enquiry</option>
+                  <option>Sizing &amp; Fit</option>
+                  <option>Returns &amp; Exchanges</option>
+                  <option>Wholesale</option>
+                  <option>Press &amp; Media</option>
+                  <option>Other</option>
+                </select>
+                <div class="invalid-feedback">Please select a subject.</div>
+              </div>
+
+              <!-- Message -->
+              <div class="col-12">
+                <label class="form-label" for="message">Message *</label>
+                <textarea class="form-control" id="message" rows="5"
+                  placeholder="Tell us how we can help you…" required
+                  style="resize:vertical"></textarea>
+                <div class="invalid-feedback">Please enter your message (at least 10 characters).</div>
+              </div>
+
+              <!-- Newsletter checkbox -->
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="newsletter">
+                  <label class="form-check-label" for="newsletter"
+                    style="font-size:.84rem;color:var(--text-muted)">
+                    Subscribe to our newsletter for exclusive offers and new arrivals.
+                  </label>
+                </div>
+              </div>
+
+              <!-- Submit -->
+              <div class="col-12 mt-2">
+                <button type="submit" class="btn-submit">
+                  <i class="fas fa-paper-plane me-2"></i>Send Message
+                </button>
+              </div>
+
+            </div>
+          </form>
+
+          <!-- Success Message -->
+          <div class="success-msg" id="successMsg">
+            <i class="fas fa-circle-check me-2"></i>
+            Thank you! Your message has been sent successfully. We'll get back to you within 1–2 business days.
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /row -->
+
+    <!-- FAQ Strip -->
+    <div class="row g-3 mt-5">
+      <div class="col-12">
+        <div class="section-head" style="margin-bottom:2rem">
+          <span class="eyebrow">Quick Answers</span>
+          <h2>Frequently Asked Questions</h2>
+          <div class="divider"></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div style="background:var(--card-bg);border:1px solid var(--border);padding:1.4rem;border-radius:2px;height:100%">
+          <i class="fas fa-truck text-gold" style="font-size:1.3rem;margin-bottom:.8rem;display:block"></i>
+          <h6 style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--deep-brown);margin-bottom:.5rem">Shipping</h6>
+          <p style="font-size:.82rem;color:var(--text-muted);margin:0;line-height:1.6">Free shipping on orders over $150. Standard delivery takes 3–5 business days.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div style="background:var(--card-bg);border:1px solid var(--border);padding:1.4rem;border-radius:2px;height:100%">
+          <i class="fas fa-rotate-left text-gold" style="font-size:1.3rem;margin-bottom:.8rem;display:block"></i>
+          <h6 style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--deep-brown);margin-bottom:.5rem">Returns</h6>
+          <p style="font-size:.82rem;color:var(--text-muted);margin:0;line-height:1.6">We accept returns within 30 days of purchase. Items must be unworn and in original condition.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div style="background:var(--card-bg);border:1px solid var(--border);padding:1.4rem;border-radius:2px;height:100%">
+          <i class="fas fa-ruler text-gold" style="font-size:1.3rem;margin-bottom:.8rem;display:block"></i>
+          <h6 style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--deep-brown);margin-bottom:.5rem">Sizing</h6>
+          <p style="font-size:.82rem;color:var(--text-muted);margin:0;line-height:1.6">Each product page includes a detailed size guide. When in doubt, size up — we want you to be comfortable.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div style="background:var(--card-bg);border:1px solid var(--border);padding:1.4rem;border-radius:2px;height:100%">
+          <i class="fas fa-credit-card text-gold" style="font-size:1.3rem;margin-bottom:.8rem;display:block"></i>
+          <h6 style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--deep-brown);margin-bottom:.5rem">Payment</h6>
+          <p style="font-size:.82rem;color:var(--text-muted);margin:0;line-height:1.6">We accept Visa, MasterCard, PayPal, and Apple Pay. All transactions are SSL-encrypted.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /container -->
+</section>
+
+<!-- ════════ FOOTER ════════ -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">LUXE<span>.</span></div>
+        <p style="max-width:280px">Premium fashion curated for those who believe style is a form of self-expression.</p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Shop</div>
+        <ul class="footer-links">
+          <li><a href="all-products.html">All Products</a></li>
+          <li><a href="male.html">Men</a></li>
+          <li><a href="female.html">Women</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Help</div>
+        <ul class="footer-links">
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Size Guide</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <div class="footer-heading">Newsletter</div>
+        <p style="margin-bottom:1rem">Subscribe for early access and exclusive offers.</p>
+        <div class="d-flex gap-2">
+          <input type="email" placeholder="Your email"
+            style="flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+                   color:white;padding:.5rem .9rem;font-size:.85rem;border-radius:1px;font-family:'DM Sans',sans-serif">
+          <button class="btn-gold" style="white-space:nowrap;padding:.5rem 1.2rem;font-size:.75rem">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <p>© 2025 LUXE Fashion. All rights reserved.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-pinterest"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="main.js"></script>
+<script>
+/* ── FORM VALIDATION ── */
+const form = document.getElementById('contactForm');
+
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+  let valid = true;
+
+  const rules = [
+    { id: 'firstName', test: v => v.trim().length >= 2,  msg: null },
+    { id: 'lastName',  test: v => v.trim().length >= 2,  msg: null },
+    { id: 'emailField',test: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()), msg: null },
+    { id: 'subject',   test: v => v !== '',              msg: null },
+    { id: 'message',   test: v => v.trim().length >= 10, msg: null },
+  ];
+
+  rules.forEach(({ id, test }) => {
+    const el = document.getElementById(id);
+    if (!test(el.value)) {
+      el.classList.add('is-invalid');
+      el.classList.remove('is-valid');
+      valid = false;
+    } else {
+      el.classList.remove('is-invalid');
+      el.classList.add('is-valid');
+    }
+  });
+
+  if (valid) {
+    form.reset();
+    form.querySelectorAll('.is-valid').forEach(el => el.classList.remove('is-valid'));
+    const sm = document.getElementById('successMsg');
+    sm.classList.add('show');
+    setTimeout(() => sm.classList.remove('show'), 6000);
+  }
+});
+
+// Live clear on input
+['firstName','lastName','emailField','subject','message'].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener('input', () => {
+    if (el.value.trim()) el.classList.remove('is-invalid');
+  });
+});
+</script>
+</body>
+</html>

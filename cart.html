@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXE Fashion — Shopping Cart</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ════════ NAVBAR ════════ -->
+<nav id="mainNav">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a class="nav-brand" href="index.html">LUXE<span>.</span></a>
+    <ul class="nav-links ms-5 me-auto">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="all-products.html">All Products</a></li>
+      <li><a href="male.html">Men</a></li>
+      <li><a href="female.html">Women</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="d-flex align-items-center gap-3">
+      <a class="cart-btn active" href="cart.html" style="background:var(--gold)">
+        <i class="fas fa-bag-shopping"></i> Cart
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <button class="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="all-products.html">All Products</a>
+  <a href="male.html">Men</a>
+  <a href="female.html">Women</a>
+  <a href="contact.html">Contact</a>
+  <a href="cart.html">Cart</a>
+</div>
+
+<!-- ════════ PAGE HERO ════════ -->
+<div class="page-hero">
+  <h1>Shopping Cart</h1>
+  <p>Review your selections before checkout</p>
+</div>
+
+<!-- ════════ CART CONTENT ════════ -->
+<section class="cart-page">
+  <div class="container">
+
+    <!-- Breadcrumb -->
+    <nav style="margin-bottom:1.5rem">
+      <ol class="breadcrumb" style="font-size:.8rem;color:var(--text-muted)">
+        <li class="breadcrumb-item"><a href="index.html" style="color:var(--gold);text-decoration:none">Home</a></li>
+        <li class="breadcrumb-item active" style="color:var(--text-muted)">Cart</li>
+      </ol>
+    </nav>
+
+    <!-- Dynamic cart area -->
+    <div id="cartArea"></div>
+
+  </div>
+</section>
+
+<!-- ════════ ORDER CONFIRMATION MODAL ════════ -->
+<div class="order-overlay" id="orderOverlay">
+  <div class="order-modal">
+    <button class="modal-close" onclick="closeModal()"><i class="fas fa-xmark"></i></button>
+    <div class="check-icon"><i class="fas fa-check"></i></div>
+    <h3>Order Confirmed!</h3>
+    <p>Thank you for shopping with LUXE. Your order has been placed successfully and will be dispatched within 1–2 business days.</p>
+    <div class="order-id" id="orderIdDisplay"></div>
+    <p style="font-size:.82rem;margin-bottom:1.8rem">
+      A confirmation has been noted. Track your order using the reference number above.
+    </p>
+    <a href="index.html" class="btn-checkout" style="display:block;text-align:center;text-decoration:none">
+      Continue Shopping
+    </a>
+  </div>
+</div>
+
+<!-- ════════ FOOTER ════════ -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">LUXE<span>.</span></div>
+        <p style="max-width:280px">Premium fashion curated for those who believe style is a form of self-expression.</p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Shop</div>
+        <ul class="footer-links">
+          <li><a href="all-products.html">All Products</a></li>
+          <li><a href="male.html">Men</a></li>
+          <li><a href="female.html">Women</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Help</div>
+        <ul class="footer-links">
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Size Guide</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <div class="footer-heading">Newsletter</div>
+        <p style="margin-bottom:1rem">Subscribe for early access and exclusive offers.</p>
+        <div class="d-flex gap-2">
+          <input type="email" placeholder="Your email"
+            style="flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+                   color:white;padding:.5rem .9rem;font-size:.85rem;border-radius:1px;font-family:'DM Sans',sans-serif">
+          <button class="btn-gold" style="white-space:nowrap;padding:.5rem 1.2rem;font-size:.75rem">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <p>© 2025 LUXE Fashion. All rights reserved.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-pinterest"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="main.js"></script>
+<script>
+
+/* ── RENDER CART ── */
+function renderCart() {
+  const cart = getCart();
+  const area = document.getElementById('cartArea');
+
+  if (cart.length === 0) {
+    area.innerHTML = `
+      <div class="empty-cart">
+        <i class="fas fa-bag-shopping"></i>
+        <h4>Your Cart is Empty</h4>
+        <p style="margin-bottom:1.8rem">Looks like you haven't added anything yet.<br>Browse our collections to find something you love.</p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+          <a href="all-products.html" class="btn-gold">Browse All Products</a>
+          <a href="male.html"
+            style="background:none;border:1px solid var(--deep-brown);color:var(--deep-brown);
+                   padding:.75rem 2rem;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;
+                   font-family:'DM Sans',sans-serif;font-weight:500;text-decoration:none;border-radius:1px;
+                   transition:all .25s"
+            onmouseover="this.style.background='var(--deep-brown)';this.style.color='white'"
+            onmouseout="this.style.background='none';this.style.color='var(--deep-brown)'">
+            Shop Men
+          </a>
+          <a href="female.html"
+            style="background:none;border:1px solid var(--deep-brown);color:var(--deep-brown);
+                   padding:.75rem 2rem;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;
+                   font-family:'DM Sans',sans-serif;font-weight:500;text-decoration:none;border-radius:1px;
+                   transition:all .25s"
+            onmouseover="this.style.background='var(--deep-brown)';this.style.color='white'"
+            onmouseout="this.style.background='none';this.style.color='var(--deep-brown)'">
+            Shop Women
+          </a>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const subtotal  = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const shipping  = subtotal >= 150 ? 0 : 12;
+  const tax       = +(subtotal * 0.08).toFixed(2);
+  const total     = +(subtotal + shipping + tax).toFixed(2);
+  const itemCount = cart.reduce((s, i) => s + i.qty, 0);
+
+  area.innerHTML = `
+  <div class="row g-4 align-items-start">
+
+    <!-- Cart Table -->
+    <div class="col-lg-8">
+      <div class="cart-table-wrap">
+        <table class="cart-table">
+          <thead>
+            <tr>
+              <th style="width:80px">Photo</th>
+              <th>Product</th>
+              <th>Unit Price</th>
+              <th>Quantity</th>
+              <th>Total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${cart.map(item => `
+            <tr>
+              <td>
+                <img class="cart-item-img" src="${item.img}" alt="${item.name}">
+              </td>
+              <td>
+                <div style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;
+                            font-weight:600;color:var(--deep-brown);line-height:1.3">
+                  ${item.name}
+                </div>
+                <div style="font-size:.72rem;color:var(--text-muted);text-transform:uppercase;
+                            letter-spacing:.08em;margin-top:.2rem">
+                  ${item.cat} · ${item.gender === 'male' ? 'Men' : 'Women'}
+                </div>
+              </td>
+              <td style="color:var(--text-muted)">$${item.price}</td>
+              <td>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+                  <span class="qty-val">${item.qty}</span>
+                  <button class="qty-btn" onclick="changeQty(${item.id}, +1)">+</button>
+                </div>
+              </td>
+              <td style="font-weight:700;color:var(--charcoal)">
+                $${(item.price * item.qty).toFixed(2)}
+              </td>
+              <td>
+                <button class="remove-btn" onclick="removeFromCart(${item.id})">
+                  <i class="fas fa-trash-can me-1"></i>Remove
+                </button>
+              </td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="d-flex gap-3 mt-3 flex-wrap">
+        <a href="all-products.html"
+          style="background:none;border:1px solid var(--border);color:var(--charcoal);
+                 padding:.6rem 1.4rem;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;
+                 font-family:'DM Sans',sans-serif;font-weight:500;text-decoration:none;border-radius:1px;
+                 transition:all .2s;display:inline-flex;align-items:center;gap:.5rem"
+          onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'"
+          onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--charcoal)'">
+          <i class="fas fa-arrow-left"></i> Continue Shopping
+        </a>
+        <button onclick="clearCart()"
+          style="background:none;border:1px solid var(--rose);color:var(--rose);
+                 padding:.6rem 1.4rem;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;
+                 font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;border-radius:1px;
+                 transition:all .2s"
+          onmouseover="this.style.background='var(--rose)';this.style.color='white'"
+          onmouseout="this.style.background='none';this.style.color='var(--rose)'">
+          <i class="fas fa-trash-can me-1"></i> Clear Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="col-lg-4">
+      <div class="cart-summary">
+        <h4>Order Summary</h4>
+
+        <div class="summary-row">
+          <span>Subtotal (${itemCount} item${itemCount > 1 ? 's' : ''})</span>
+          <span>$${subtotal.toFixed(2)}</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span>${shipping === 0
+            ? '<span style="color:var(--sage);font-weight:600">FREE</span>'
+            : '$' + shipping.toFixed(2)}</span>
+        </div>
+        <div class="summary-row">
+          <span>Tax (8%)</span>
+          <span>$${tax.toFixed(2)}</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total</span>
+          <span>$${total.toFixed(2)}</span>
+        </div>
+
+        ${subtotal < 150 ? `
+        <div style="background:var(--cream);border:1px dashed var(--gold);padding:.7rem .9rem;
+                    font-size:.78rem;color:var(--deep-brown);margin-top:.8rem;border-radius:1px;
+                    display:flex;align-items:center;gap:.5rem">
+          <i class="fas fa-truck" style="color:var(--gold)"></i>
+          Add <strong style="margin:0 .2rem">$${(150 - subtotal).toFixed(2)}</strong> more for free shipping!
+        </div>` : `
+        <div style="background:#f0f8f0;border:1px solid #c3dfc3;padding:.7rem .9rem;
+                    font-size:.78rem;color:var(--sage);margin-top:.8rem;border-radius:1px;
+                    display:flex;align-items:center;gap:.5rem">
+          <i class="fas fa-circle-check"></i> You qualify for free shipping!
+        </div>`}
+
+        <!-- Promo Code -->
+        <div style="margin-top:1.2rem">
+          <label style="font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+                        color:var(--text-muted);font-weight:500;display:block;margin-bottom:.4rem">
+            Promo Code
+          </label>
+          <div class="d-flex gap-2">
+            <input type="text" id="promoInput" placeholder="e.g. LUXE25"
+              style="flex:1;border:1px solid var(--border);background:var(--cream);
+                     padding:.5rem .7rem;font-size:.82rem;font-family:'DM Sans',sans-serif;
+                     border-radius:1px;color:var(--charcoal)">
+            <button onclick="applyPromo()"
+              style="background:var(--deep-brown);color:white;border:none;padding:.5rem .9rem;
+                     font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;
+                     font-family:'DM Sans',sans-serif;cursor:pointer;border-radius:1px;
+                     transition:background .2s"
+              onmouseover="this.style.background='var(--gold)'"
+              onmouseout="this.style.background='var(--deep-brown)'">Apply</button>
+          </div>
+          <div id="promoMsg" style="font-size:.75rem;margin-top:.4rem"></div>
+        </div>
+
+        <!-- Checkout Button -->
+        <button class="btn-checkout" onclick="placeOrder()">
+          <i class="fas fa-lock me-2"></i>Place Order — $${total.toFixed(2)}
+        </button>
+
+        <!-- Payment Icons -->
+        <div style="display:flex;gap:.5rem;justify-content:center;margin-top:1rem;opacity:.5">
+          <i class="fab fa-cc-visa" style="font-size:1.5rem"></i>
+          <i class="fab fa-cc-mastercard" style="font-size:1.5rem"></i>
+          <i class="fab fa-cc-paypal" style="font-size:1.5rem"></i>
+          <i class="fab fa-cc-apple-pay" style="font-size:1.5rem"></i>
+        </div>
+        <p style="text-align:center;font-size:.72rem;color:var(--text-muted);margin-top:.5rem">
+          <i class="fas fa-shield-halved me-1"></i>Secure 256-bit SSL checkout
+        </p>
+      </div>
+    </div>
+
+  </div>`;
+}
+
+/* ── CLEAR CART ── */
+function clearCart() {
+  if (confirm('Are you sure you want to clear your cart?')) {
+    localStorage.removeItem('luxe_cart');
+    updateCartCount();
+    renderCart();
+    showToast('<i class="fas fa-trash-can"></i> Cart cleared');
+  }
+}
+
+/* ── PROMO CODE ── */
+function applyPromo() {
+  const code = document.getElementById('promoInput').value.trim().toUpperCase();
+  const msg  = document.getElementById('promoMsg');
+  if (code === 'LUXE25') {
+    msg.style.color = 'var(--sage)';
+    msg.innerHTML = '<i class="fas fa-check me-1"></i>Code applied! 25% off on checkout.';
+  } else if (code === '') {
+    msg.style.color = 'var(--rose)';
+    msg.innerHTML = 'Please enter a promo code.';
+  } else {
+    msg.style.color = 'var(--rose)';
+    msg.innerHTML = '<i class="fas fa-xmark me-1"></i>Invalid code. Try <strong>LUXE25</strong>.';
+  }
+}
+
+/* ── PLACE ORDER ── */
+function placeOrder() {
+  const orderId = 'LX-' + Date.now().toString(36).toUpperCase();
+  document.getElementById('orderIdDisplay').textContent = 'Order #' + orderId;
+  document.getElementById('orderOverlay').classList.add('open');
+  // Clear cart
+  localStorage.removeItem('luxe_cart');
+  updateCartCount();
+}
+
+/* ── CLOSE MODAL ── */
+function closeModal() {
+  document.getElementById('orderOverlay').classList.remove('open');
+  renderCart(); // shows empty state
+}
+
+/* ── Close modal on overlay click ── */
+document.getElementById('orderOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+/* ── INIT ── */
+document.addEventListener('DOMContentLoaded', renderCart);
+</script>
+</body>
+</html>

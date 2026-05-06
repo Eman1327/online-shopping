@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXE Fashion — All Products</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ════════ NAVBAR ════════ -->
+<nav id="mainNav">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a class="nav-brand" href="index.html">LUXE<span>.</span></a>
+    <ul class="nav-links ms-5 me-auto">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="all-products.html" class="active">All Products</a></li>
+      <li><a href="male.html">Men</a></li>
+      <li><a href="female.html">Women</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="d-flex align-items-center gap-3">
+      <a class="cart-btn" href="cart.html">
+        <i class="fas fa-bag-shopping"></i> Cart
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <button class="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="all-products.html">All Products</a>
+  <a href="male.html">Men</a>
+  <a href="female.html">Women</a>
+  <a href="contact.html">Contact</a>
+  <a href="cart.html">Cart</a>
+</div>
+
+<!-- ════════ PAGE HERO ════════ -->
+<div class="page-hero">
+  <h1>All Products</h1>
+  <p>40 Curated Pieces for Every Style</p>
+</div>
+
+<!-- ════════ FILTER BAR ════════ -->
+<div class="filter-bar">
+  <div class="container">
+    <span class="filter-label">Filter:</span>
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All (40)</button>
+    <button class="filter-btn" onclick="filterProducts('male', this)">Men (20)</button>
+    <button class="filter-btn" onclick="filterProducts('female', this)">Women (20)</button>
+    <span class="result-count" id="resultCount">Showing 40 items</span>
+  </div>
+</div>
+
+<!-- ════════ PRODUCTS GRID ════════ -->
+<section class="products-section">
+  <div class="container">
+    <div class="row g-4" id="allProductsGrid"></div>
+  </div>
+</section>
+
+<!-- ════════ FOOTER ════════ -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">LUXE<span>.</span></div>
+        <p style="max-width:280px">Premium fashion curated for those who believe style is a form of self-expression.</p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Shop</div>
+        <ul class="footer-links">
+          <li><a href="all-products.html">All Products</a></li>
+          <li><a href="male.html">Men</a></li>
+          <li><a href="female.html">Women</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Help</div>
+        <ul class="footer-links">
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Size Guide</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <div class="footer-heading">Newsletter</div>
+        <p style="margin-bottom:1rem">Subscribe for early access and exclusive offers.</p>
+        <div class="d-flex gap-2">
+          <input type="email" placeholder="Your email" style="flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:white;padding:.5rem .9rem;font-size:.85rem;border-radius:1px;font-family:'DM Sans',sans-serif">
+          <button class="btn-gold" style="white-space:nowrap;padding:.5rem 1.2rem;font-size:.75rem">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <p>© 2025 LUXE Fashion. All rights reserved.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-pinterest"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="main.js"></script>
+<script>
+  let currentFilter = 'all';
+
+  function filterProducts(type, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = type;
+    const filtered = type === 'all' ? products : products.filter(p => p.gender === type);
+    renderGrid('allProductsGrid', filtered);
+    document.getElementById('resultCount').textContent = `Showing ${filtered.length} items`;
+  }
+
+  // Initial render
+  renderGrid('allProductsGrid', products);
+</script>
+</body>
+</html>

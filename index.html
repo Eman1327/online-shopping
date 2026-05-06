@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXE Fashion — Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ════════ NAVBAR ════════ -->
+<nav id="mainNav">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a class="nav-brand" href="index.html">LUXE<span>.</span></a>
+    <ul class="nav-links ms-5 me-auto">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="all-products.html">All Products</a></li>
+      <li><a href="male.html">Men</a></li>
+      <li><a href="female.html">Women</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="d-flex align-items-center gap-3">
+      <a class="cart-btn" href="cart.html">
+        <i class="fas fa-bag-shopping"></i> Cart
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <button class="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="all-products.html">All Products</a>
+  <a href="male.html">Men</a>
+  <a href="female.html">Women</a>
+  <a href="contact.html">Contact</a>
+  <a href="cart.html">Cart</a>
+</div>
+
+<!-- ════════ HERO CAROUSEL ════════ -->
+<div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel" data-bs-interval="5000">
+  <div class="carousel-inner">
+
+    <div class="carousel-item active">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80" alt="New Collection">
+      <div class="carousel-caption-custom">
+        <span class="tag">New Arrivals 2025</span>
+        <h2>Elevate Your<br>Every Day</h2>
+        <p>Curated pieces that blend timeless elegance with modern sensibility. Discover the new season.</p>
+        <a class="btn-hero" href="all-products.html">Explore Collection</a>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&q=80" alt="Women Collection">
+      <div class="carousel-caption-custom">
+        <span class="tag">Women's Edit</span>
+        <h2>Refined<br>Femininity</h2>
+        <p>From boardroom to evening — pieces designed for the woman who refuses to compromise.</p>
+        <a class="btn-hero" href="female.html">Shop Women</a>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=1600&q=80" alt="Men Collection">
+      <div class="carousel-caption-custom">
+        <span class="tag">Men's Collection</span>
+        <h2>Sharp Lines,<br>Quiet Power</h2>
+        <p>Impeccable tailoring and premium fabrics for the discerning modern man.</p>
+        <a class="btn-hero" href="male.html">Shop Men</a>
+      </div>
+    </div>
+
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+  <div class="carousel-indicators" style="bottom:1.5rem">
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+  </div>
+</div>
+
+<!-- ════════ CATEGORIES ════════ -->
+<section class="categories-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Explore</span>
+      <h2>Shop by Category</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <a href="male.html" class="cat-card d-block">
+          <img src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=900&q=80" alt="Men">
+          <div class="cat-overlay">
+            <h3>Men's Collection</h3>
+            <span class="btn btn-outline-light btn-sm">Shop Now →</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6">
+        <a href="female.html" class="cat-card d-block">
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900&q=80" alt="Women">
+          <div class="cat-overlay">
+            <h3>Women's Collection</h3>
+            <span class="btn btn-outline-light btn-sm">Shop Now →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FEATURED PRODUCTS ════════ -->
+<section class="products-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Curated Picks</span>
+      <h2>Featured Products</h2>
+      <p>Hand-selected pieces our stylists are obsessing over this season.</p>
+      <div class="divider"></div>
+    </div>
+    <div class="row g-4" id="featuredGrid"></div>
+    <div class="text-center mt-5">
+      <a class="btn-gold" href="all-products.html">View All 40 Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ PROMO BANNER ════════ -->
+<div class="promo-banner">
+  <div class="container">
+    <h3>Free Shipping on Orders Over $150</h3>
+    <p>Use code <strong style="color:var(--gold)">LUXE25</strong> for an extra 25% off your first order</p>
+    <a class="btn-gold" href="all-products.html">Start Shopping</a>
+  </div>
+</div>
+
+<!-- ════════ FEATURES STRIP ════════ -->
+<section class="features-section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-6 col-md-3">
+        <div class="feature-item">
+          <i class="fas fa-truck"></i>
+          <h6>Free Shipping</h6>
+          <p>On orders over $150</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="feature-item">
+          <i class="fas fa-rotate-left"></i>
+          <h6>Easy Returns</h6>
+          <p>30-day return policy</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="feature-item">
+          <i class="fas fa-shield"></i>
+          <h6>Secure Payment</h6>
+          <p>256-bit SSL encryption</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="feature-item">
+          <i class="fas fa-headset"></i>
+          <h6>24/7 Support</h6>
+          <p>Always here to help</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FOOTER ════════ -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">LUXE<span>.</span></div>
+        <p style="max-width:280px">Premium fashion curated for those who believe style is a form of self-expression. Quality without compromise, since 2015.</p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Shop</div>
+        <ul class="footer-links">
+          <li><a href="all-products.html">All Products</a></li>
+          <li><a href="male.html">Men</a></li>
+          <li><a href="female.html">Women</a></li>
+          <li><a href="all-products.html">New Arrivals</a></li>
+          <li><a href="all-products.html">Sale</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Help</div>
+        <ul class="footer-links">
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <div class="footer-heading">Newsletter</div>
+        <p style="margin-bottom:1rem">Subscribe for early access to new arrivals and exclusive offers.</p>
+        <div class="d-flex gap-2">
+          <input type="email" placeholder="Your email" style="flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:white;padding:.5rem .9rem;font-size:.85rem;border-radius:1px;font-family:'DM Sans',sans-serif">
+          <button class="btn-gold" style="white-space:nowrap;padding:.5rem 1.2rem;font-size:.75rem">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <p>© 2025 LUXE Fashion. All rights reserved.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-pinterest"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="main.js"></script>
+<script>
+  // Render 8 featured products (4 male + 4 female)
+  const featured = [
+    ...products.filter(p => p.gender === 'male').slice(0, 4),
+    ...products.filter(p => p.gender === 'female').slice(0, 4)
+  ];
+  renderGrid('featuredGrid', featured);
+</script>
+</body>
+</html>
